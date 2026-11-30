@@ -4,6 +4,13 @@ Hackathon project from **Jeeny Next Stop** (Mobility × AI, Al-Ahliyya Amman Uni
 
 **Idea:** one connected trip across Amman. A Jeeny car takes you through the traffic, then a scooter covers the last short leg, all planned in one app. When it rains, LINK switches to a car.
 
+## 🚀 Try it live
+
+- **Live demo:** https://incompatible-hopeful-adware.replit.app
+- **Pitch slides:** https://incompatible-hopeful-adware.replit.app/pitch
+
+Tip: open *The morning commute*, then use **Jeeny ops → Set 0** on First Circle and watch the trip replan. Turn on **Rain** to see LINK switch to a car.
+
 ## Folders
 
 | Folder | What's inside |
