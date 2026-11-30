@@ -1,0 +1,72 @@
+import { test, expect } from '@playwright/test';
+
+test('complete judge demo, persistence, rain safety and pitch navigation',async({page})=>{
+  const errors:string[]=[];
+  page.on('pageerror',e=>errors.push(e.message));
+  await page.goto('http://127.0.0.1:22841/');
+  await page.getByRole('button',{name:/LINK NEW/i}).click();
+  await page.getByRole('button',{name:'See journey options'}).click();
+  await expect(page.getByRole('button',{name:/Jeeny LINK 16 min faster/})).toBeVisible();
+  await page.getByRole('button',{name:'Jeeny ops',exact:true}).click();
+  await page.getByRole('spinbutton',{name:'First Circle scooter count'}).fill('0');
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('status').filter({hasText:"Scooters ran out at First Circle."}).first()).toBeVisible();
+  await expect(page.getByText(/New estimate ≈ 47 min/)).toBeVisible();
+  await page.reload();
+  await expect(page.getByRole('button',{name:/Jeeny LINK 12 min faster/})).toBeVisible();
+  await page.getByRole('button',{name:'Jeeny ops',exact:true}).click();
+  await page.getByRole('switch',{name:'Toggle rain'}).click();
+  await page.keyboard.press('Escape');
+  await expect(page.getByText("In winter, LINK doesn't stop, it becomes a car.").first()).toBeVisible();
+  await expect(page.getByRole('button',{name:/LINK · car mode/})).toBeVisible();
+  await page.getByRole('button',{name:'Jeeny ops',exact:true}).click();
+  await page.getByRole('switch',{name:'Toggle rain'}).click();
+  await page.keyboard.press('Escape');
+  await page.getByRole('button',{name:/Review & book/}).click();
+  await expect(page.getByText('Simulated booking. No payment is taken and no real car or scooter is dispatched.')).toBeVisible();
+  await page.getByRole('button',{name:'Confirm & book',exact:true}).click();
+  await expect(page.getByText(/Scooter at Lweibdeh hub/)).toBeVisible();
+  const pause=page.getByRole('button',{name:'Pause',exact:true});
+  if(await pause.isVisible())await pause.click();
+  await page.reload();
+  await expect(page.getByText(/Scooter at Lweibdeh hub/)).toBeVisible();
+  if(await pause.isVisible())await pause.click();
+  await page.getByRole('button',{name:'Jeeny ops',exact:true}).click();
+  await page.getByRole('button',{name:'Expire',exact:true}).click();
+  await page.keyboard.press('Escape');
+  await expect(page.getByText(/Your scooter hold expired/)).toBeVisible();
+  await page.getByRole('button',{name:'Next step',exact:true}).click();
+  await expect(page.getByText(/Jeeny car to Lweibdeh/)).toBeVisible();
+  await page.getByRole('button',{name:'Hold a new scooter'}).click();
+  for(let i=0;i<7;i++){
+    const next=page.getByRole('button',{name:'Next step',exact:true});
+    if(!await next.isVisible())break;
+    await next.click();
+    await page.waitForTimeout(250);
+  }
+  const summary=page.getByRole('button',{name:'View trip summary'});
+  if(await summary.isVisible())await summary.click();
+  await expect(page.getByText(/Time saved/).first()).toBeVisible({timeout:10000});
+  await page.goto('http://127.0.0.1:22841/pitch');
+  await expect(page.getByText(/Osaid Alhaw/)).toBeVisible();
+  await page.keyboard.press('ArrowRight');
+  await expect(page.getByRole('heading',{name:'The car gets stuck in the last congested kilometre.'})).toBeVisible();
+  for(let i=0;i<8;i++)await page.keyboard.press('ArrowRight');
+  await expect(page.getByText('10 / 10').first()).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test('mobile planner, stop editing and fallback map',async({page})=>{
+  await page.setViewportSize({width:390,height:844});
+  await page.goto('http://127.0.0.1:22841/');
+  await page.getByRole('button',{name:/LINK NEW/i}).click();
+  await page.getByRole('button',{name:'A little downtown exploring',exact:true}).click();
+  await expect(page.getByRole('button',{name:'Remove stop'})).toHaveCount(1);
+  await page.getByRole('button',{name:'Remove stop'}).click();
+  await expect(page.getByRole('button',{name:'Remove stop'})).toHaveCount(0);
+  await page.getByRole('button',{name:'See journey options'}).click();
+  await page.getByRole('button',{name:'View route on map'}).click();
+  await expect(page.locator('.leaflet-container').first()).toBeVisible();
+  const width=await page.evaluate(()=>({body:document.body.scrollWidth,view:innerWidth}));
+  expect(width.body).toBeLessThanOrEqual(width.view);
+});

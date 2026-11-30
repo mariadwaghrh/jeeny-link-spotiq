@@ -1,0 +1,10 @@
+{
+  "name": "jeeny-link-workspace",
+  "private": true,
+  "packageManager": "pnpm@10.26.1",
+  "scripts": {
+    "build": "pnpm --filter @workspace/jeeny-link build",
+    "typecheck": "pnpm --filter @workspace/jeeny-link typecheck",
+    "test": "pnpm --filter @workspace/jeeny-link exec tsx --test src/engine/recommend.test.ts"
+  }
+}

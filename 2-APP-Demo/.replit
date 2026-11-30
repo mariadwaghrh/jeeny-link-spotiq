@@ -1,0 +1,8 @@
+modules = ["nodejs-22", "python-base-3.13"]
+
+[workflows]
+runButton = "Project"
+
+[nix]
+channel = "stable-25_05"
+packages = ["glib", "nss", "nspr", "dbus", "atk", "at-spi2-atk", "cups", "libdrm", "expat", "libxkbcommon", "pango", "cairo", "alsa-lib", "mesa", "libgbm", "xorg.libX11", "xorg.libXcomposite", "xorg.libXdamage", "xorg.libXext", "xorg.libXfixes", "xorg.libXrandr"]

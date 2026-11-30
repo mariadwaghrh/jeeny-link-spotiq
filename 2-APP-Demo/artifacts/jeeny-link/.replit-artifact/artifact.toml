@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "Jeeny LINK"
+description = "Interactive simulated Jeeny car and scooter journeys in Amman, with explainable recommendations and a hackathon pitch deck."
+version = "1.0.0"
+id = "artifacts/jeeny-link"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 22841
+
+[services.development]
+run = "pnpm --filter @workspace/jeeny-link run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/jeeny-link", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/jeeny-link/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "22841"
+BASE_PATH = "/"
