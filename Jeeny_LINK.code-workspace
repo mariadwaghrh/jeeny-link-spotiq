@@ -1,0 +1,20 @@
+{
+  "folders": [
+    { "name": "📖 اقرأني أولاً", "path": "." },
+    { "name": "🧠 1 · AI · SPOTIQ (المخ)", "path": "1-AI-SPOTIQ" },
+    { "name": "🌉 3 · BRIDGE (الجسر)", "path": "3-BRIDGE" },
+    { "name": "📱 2 · APP · src (الوجه)", "path": "2-APP-Demo/artifacts/jeeny-link/src" }
+  ],
+  "settings": {
+    "files.exclude": {
+      "**/node_modules": true,
+      "1-AI-SPOTIQ": true,
+      "2-APP-Demo": true,
+      "3-BRIDGE": true,
+      "_backup": true,
+      "**/components/ui": true
+    },
+    "workbench.editorAssociations": { "*.md": "vscode.markdown.preview.editor" },
+    "explorer.compactFolders": false
+  }
+}
