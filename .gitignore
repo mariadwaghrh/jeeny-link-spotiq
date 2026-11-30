@@ -1,0 +1,8 @@
+# local backups and temp files
+_backup/
+__pycache__/
+*.pyc
+node_modules/
+.venv/
+4-SLIDES/_preview_*/
+4-SLIDES/_sheet_*.png
