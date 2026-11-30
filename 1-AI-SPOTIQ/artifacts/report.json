@@ -1,0 +1,120 @@
+{
+  "spotiq": {
+    "n_rows": 5088,
+    "train_days": 41,
+    "test_days": 12,
+    "cv_mae": {
+      "Naive: same hour last week": 2.1362847222222228,
+      "Naive: same hour yesterday": 2.5425347222222223,
+      "Ridge": 1.7463344590674403,
+      "Random Forest": 1.640104356839517,
+      "XGBoost": 1.630994687708557,
+      "XGBoost (Poisson)": 1.6304486637883304
+    },
+    "holdout": {
+      "Naive: same hour last week": {
+        "MAE": 2.123263888888889,
+        "RMSE": 3.2204856431566,
+        "WAPE_pct": 59.58587088915956,
+        "peak_MAE": 3.6031746031746033
+      },
+      "Naive: same hour yesterday": {
+        "MAE": 2.4366319444444446,
+        "RMSE": 3.756360346872429,
+        "WAPE_pct": 68.38002436053593,
+        "peak_MAE": 4.190476190476191
+      },
+      "Ridge": {
+        "MAE": 1.6902905393833472,
+        "RMSE": 2.444798204501198,
+        "WAPE_pct": 47.43519369962524,
+        "peak_MAE": 2.808616837292815
+      },
+      "Random Forest": {
+        "MAE": 1.6370474699575814,
+        "RMSE": 2.383120213357317,
+        "WAPE_pct": 45.94101547846854,
+        "peak_MAE": 2.7997878627385515
+      },
+      "XGBoost": {
+        "MAE": 1.5956726050143415,
+        "RMSE": 2.3244591616433277,
+        "WAPE_pct": 44.77989868395911,
+        "peak_MAE": 2.708149975727475
+      },
+      "XGBoost (Poisson)": {
+        "MAE": 1.5817257354760335,
+        "RMSE": 2.293860378894209,
+        "WAPE_pct": 44.388502978523526,
+        "peak_MAE": 2.6898390187157526
+      }
+    },
+    "best_model": "XGBoost (Poisson)",
+    "best_baseline": "Naive: same hour last week",
+    "improvement_vs_best_baseline_pct": 25.504985802600547,
+    "interval_80_coverage": 0.7994791666666666,
+    "per_station_mae": {
+      "Abdali": 1.901585900121265,
+      "First Circle": 1.673955166919364,
+      "Lweibdeh": 1.441160862851474,
+      "Ras Al-Ain": 1.3102010120120313
+    },
+    "split_day": 48
+  },
+  "link_backtest": {
+    "hours": 288,
+    "total_demand": 4105.0,
+    "policies": {
+      "none": {
+        "lost_rides": 680.0,
+        "lost_pct_of_demand": 16.56516443361754,
+        "rides_recovered": 0.0,
+        "recovered_pct": 0.0,
+        "scooters_moved": 0,
+        "move_cost_jod": 0.0,
+        "net_jod": 0.0
+      },
+      "reactive": {
+        "lost_rides": 585.0,
+        "lost_pct_of_demand": 14.250913520097441,
+        "rides_recovered": 95.0,
+        "recovered_pct": 13.970588235294118,
+        "scooters_moved": 347,
+        "move_cost_jod": 72.26728054143403,
+        "net_jod": 70.23271945856597
+      },
+      "spotiq": {
+        "lost_rides": 527.0,
+        "lost_pct_of_demand": 12.838002436053593,
+        "rides_recovered": 153.0,
+        "recovered_pct": 22.5,
+        "scooters_moved": 404,
+        "move_cost_jod": 83.32074939635656,
+        "net_jod": 146.17925060364342
+      },
+      "oracle": {
+        "lost_rides": 367.0,
+        "lost_pct_of_demand": 8.940316686967114,
+        "rides_recovered": 313.0,
+        "recovered_pct": 46.029411764705884,
+        "scooters_moved": 313,
+        "move_cost_jod": 65.58395497849152,
+        "net_jod": 403.91604502150847
+      }
+    }
+  },
+  "feature_importance": {
+    "demand_lag_168": 0.3096131682395935,
+    "is_peak": 0.141533762216568,
+    "demand_lag_1": 0.13401663303375244,
+    "demand_lag_24": 0.04731368273496628,
+    "hour_cos": 0.04452700540423393,
+    "station_id": 0.04377297684550285,
+    "capacity": 0.04289575666189194,
+    "is_weekend": 0.03476988524198532,
+    "event": 0.025900831446051598,
+    "hour_sin": 0.025788163766264915,
+    "cong_lag_1": 0.022641003131866455,
+    "dist_to_center_km": 0.02194196917116642
+  }
+}
